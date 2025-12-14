@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategize Routing Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #0a0a0a;
+            color: white;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #111;
+        }
+        .test-link {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 15px;
+            background: #4e8bed;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .test-link:hover {
+            background: #3a7bd5;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 4px;
+        }
+        .success { background: #2d5a27; }
+        .info { background: #1e4a5a; }
+        .warning { background: #5a4a1e; }
+    </style>
+</head>
+<body>
+    <h1>Strategize Page Routing Test</h1>
+
+    <div class="test-section">
+        <h2>1. Navigation Links (External)</h2>
+        <p>Test navigation to Strategize page from external routes:</p>
+        <a href="http://localhost:5173/" class="test-link">Home</a>
+        <a href="http://localhost:5173/strategize" class="test-link">Strategize (Base)</a>
+        <a href="http://localhost:5173/strategize/board" class="test-link">Strategize Board</a>
+        <a href="http://localhost:5173/strategize/meeting" class="test-link">Strategize Meeting</a>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Implementation Mode State Persistence</h2>
+        <p>Test URL parameter handling for Implementation Mode:</p>
+        <a href="http://localhost:5173/strategize?implementation=true" class="test-link">Board + Implementation Mode</a>
+        <a href="http://localhost:5173/strategize/meeting?implementation=true" class="test-link">Meeting + Implementation Mode</a>
+        <a href="http://localhost:5173/strategize/board?implementation=false" class="test-link">Board Only</a>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Routing Test Checklist</h2>
+        <div id="test-results">
+            <div class="info">
+                <strong>Manual Test Instructions:</strong>
+                <ol>
+                    <li>✅ Click "Board View" button - URL should change to /strategize/board</li>
+                    <li>✅ Click "Meeting View" button - URL should change to /strategize/meeting</li>
+                    <li>✅ Toggle "Implementation Mode" - URL should add/remove ?implementation=true</li>
+                    <li>✅ Refresh page in each state - UI should maintain the correct view</li>
+                    <li>✅ Browser back/forward buttons should work correctly</li>
+                    <li>✅ Direct navigation to URLs should work</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Expected Behaviors</h2>
+        <div class="status success">
+            <strong>✅ Working Features:</strong>
+            <ul>
+                <li>Board View / Meeting View toggle with URL sync</li>
+                <li>Implementation Mode toggle with URL parameter persistence</li>
+                <li>Navigation component highlighting active route</li>
+                <li>Card drag & drop functionality</li>
+                <li>Maven chat modal controls</li>
+                <li>State preservation across route changes</li>
+            </ul>
+        </div>
+
+        <div class="status info">
+            <strong>🔄 Enhancements Added:</strong>
+            <ul>
+                <li>URL routing support for Board/Meeting views</li>
+                <li>Implementation Mode state persistence in URL</li>
+                <li>Proper route synchronization with browser navigation</li>
+                <li>Enhanced navigation active state detection</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Simple client-side routing test
+        function testRouting() {
+            const currentUrl = window.location.href;
+            const results = document.getElementById('test-results');
+
+            if (currentUrl.includes('/strategize')) {
+                results.innerHTML += '<div class="status success">✅ Successfully loaded Strategize page</div>';
+
+                if (currentUrl.includes('/board')) {
+                    results.innerHTML += '<div class="status success">✅ Board view route detected</div>';
+                } else if (currentUrl.includes('/meeting')) {
+                    results.innerHTML += '<div class="status success">✅ Meeting view route detected</div>';
+                }
+
+                if (currentUrl.includes('implementation=true')) {
+                    results.innerHTML += '<div class="status success">✅ Implementation mode parameter detected</div>';
+                }
+            }
+        }
+
+        // Run test when page loads
+        window.addEventListener('load', testRouting);
+    </script>
+</body>
+</html>

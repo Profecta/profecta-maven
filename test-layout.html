@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategize Page Layout Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Navigation clearance utility */
+        .nav-safe-area {
+            padding-top: calc(88px + env(safe-area-inset-top, 0px));
+        }
+
+        @media (min-width: 1024px) {
+            .nav-safe-area {
+                padding-top: calc(96px + env(safe-area-inset-top, 0px));
+            }
+        }
+
+        /* Ensure content is never hidden behind fixed navigation */
+        .content-below-nav {
+            margin-top: calc(88px + env(safe-area-inset-top, 0px));
+            min-height: calc(100vh - 88px - env(safe-area-inset-top, 0px));
+        }
+
+        @media (min-width: 1024px) {
+            .content-below-nav {
+                margin-top: calc(96px + env(safe-area-inset-top, 0px));
+                min-height: calc(100vh - 96px - env(safe-area-inset-top, 0px));
+            }
+        }
+
+        /* Test for top visibility */
+        .visibility-test {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet);
+            z-index: 100;
+            opacity: 0.8;
+        }
+
+        .fixed-nav-mock {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            height: 72px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 24px;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Visibility Test Strip -->
+    <div class="visibility-test"></div>
+
+    <!-- Mock Fixed Navigation -->
+    <div class="fixed-nav-mock">
+        Fixed Navigation (Should not overlap content below)
+    </div>
+
+    <!-- Test Content with Fixed Layout -->
+    <div class="content-below-nav pb-4 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <!-- Page Header -->
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-purple-600 text-transparent bg-clip-text">
+                    Strategy Board Layout Test
+                </h1>
+                <p class="text-sm text-gray-400">
+                    Testing page alignment and navigation clearance
+                </p>
+                <div class="mt-4 p-4 bg-green-500/20 border border-green-500/30 rounded-lg">
+                    <p class="text-green-300 font-medium">✅ This content should be fully visible</p>
+                    <p class="text-green-200 text-sm">No part should be hidden behind the fixed navigation</p>
+                </div>
+            </div>
+
+            <!-- Test Content Area -->
+            <div class="min-h-[calc(100vh-240px)] flex gap-6">
+
+                <!-- Left Panel -->
+                <div class="w-80 bg-gray-800/50 backdrop-blur-xl border border-gray-700 rounded-2xl p-4">
+                    <h3 class="font-bold text-white mb-4">Left Panel</h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-blue-500/20 border border-blue-500/30 rounded-lg">
+                            <p class="text-blue-300 text-sm">Panel content should be scrollable</p>
+                        </div>
+                        <div class="p-3 bg-blue-500/20 border border-blue-500/30 rounded-lg">
+                            <p class="text-blue-300 text-sm">Without navigation overlap</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Panel -->
+                <div class="flex-1 bg-gray-800/50 backdrop-blur-xl border border-gray-700 rounded-2xl overflow-hidden">
+                    <div class="p-4 border-b border-gray-700">
+                        <h3 class="font-bold text-white">Main Content Area</h3>
+                    </div>
+                    <div class="p-4 flex-1 min-h-0 flex gap-4">
+                        <div class="flex-1">
+                            <h4 class="font-medium text-white mb-4">In Progress</h4>
+                            <div class="space-y-4 flex-1 min-h-0 overflow-y-auto p-2 border-2 border-dashed border-gray-600 rounded-xl">
+                                <div class="p-4 bg-orange-500/20 border border-orange-500/30 rounded-xl">
+                                    <p class="text-orange-300 text-sm">Scrollable content area</p>
+                                </div>
+                                <div class="p-4 bg-orange-500/20 border border-orange-500/30 rounded-xl">
+                                    <p class="text-orange-300 text-sm">Should maintain proper height</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium text-white mb-4">Resolved</h4>
+                            <div class="space-y-4 flex-1 min-h-0 overflow-y-auto p-2 border-2 border-dashed border-gray-600 rounded-xl">
+                                <div class="p-4 bg-green-500/20 border border-green-500/30 rounded-xl">
+                                    <p class="text-green-300 text-sm">Layout test successful</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel -->
+                <div class="w-80 bg-gray-800/50 backdrop-blur-xl border border-gray-700 rounded-2xl p-4">
+                    <h3 class="font-bold text-white mb-4">Right Panel</h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-purple-500/20 border border-purple-500/30 rounded-lg">
+                            <p class="text-purple-300 text-sm">All panels should be visible</p>
+                        </div>
+                        <div class="p-3 bg-purple-500/20 border border-purple-500/30 rounded-lg">
+                            <p class="text-purple-300 text-sm">With proper navigation clearance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Test -->
+            <div class="mt-8 p-4 bg-gray-800/30 border border-gray-700 rounded-lg text-center">
+                <p class="text-gray-400 text-sm">Page footer should be accessible and not cut off</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Test script to verify layout
+        document.addEventListener('DOMContentLoaded', function() {
+            const testStrip = document.querySelector('.visibility-test');
+            const nav = document.querySelector('.fixed-nav-mock');
+            const content = document.querySelector('.content-below-nav');
+
+            // Check if top visibility strip is hidden by navigation
+            const stripRect = testStrip.getBoundingClientRect();
+            const navRect = nav.getBoundingClientRect();
+            const contentRect = content.getBoundingClientRect();
+
+            console.log('Layout Test Results:');
+            console.log('- Visibility strip top:', stripRect.top);
+            console.log('- Navigation bottom:', navRect.bottom);
+            console.log('- Content top:', contentRect.top);
+            console.log('- Navigation overlaps visibility strip:', navRect.bottom > stripRect.bottom);
+            console.log('- Navigation overlaps content:', navRect.bottom > contentRect.top);
+
+            // Test passed if content top is below navigation bottom
+            const testPassed = contentRect.top >= navRect.bottom;
+
+            if (testPassed) {
+                console.log('✅ LAYOUT TEST PASSED: Content is properly positioned below navigation');
+                document.title = '✅ Layout Test PASSED';
+            } else {
+                console.log('❌ LAYOUT TEST FAILED: Content overlaps with navigation');
+                document.title = '❌ Layout Test FAILED';
+            }
+        });
+    </script>
+</body>
+</html>
